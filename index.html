@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f5c4a">
+<title>কুরআন শরীফ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf7ef;--card:#fff;--ink:#1d2b26;--mut:#66756f;--g:#0f5c4a;--hi:#e3f2ea;--line:#e6e0d0}
+@media(prefers-color-scheme:dark){:root{--bg:#101714;--card:#18221e;--ink:#eef2ef;--mut:#9fb0a9;--hi:#1f3d32;--line:#2a3833}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif;padding-bottom:90px}
+header{position:sticky;top:0;background:#0f5c4a;color:#fff;display:flex;align-items:center;gap:8px;padding:10px 12px;z-index:2}
+header h1{font-size:18px;margin:0;flex:1}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px}
+header button{background:transparent;color:#fff;border-color:#ffffff55}
+main{max-width:720px;margin:auto;padding:12px}
+input{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin-top:8px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}
+.num{width:36px;height:36px;border-radius:50%;background:var(--hi);display:grid;place-items:center;font-size:13px;flex:none}
+.grow{flex:1}.small{color:var(--mut);font-size:13px}
+.ar{font-family:"Amiri Quran","Noto Naskh Arabic",serif;direction:rtl}
+.ayah{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;scroll-margin-top:70px}
+.ayah.on{background:var(--hi);border-color:var(--g)}
+.ayah p{font-size:var(--fs,28px);line-height:2.3;margin:4px 0 8px}
+.tools{display:flex;gap:8px;align-items:center}.tools span{flex:1;color:var(--mut);font-size:13px}
+#bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;gap:10px;padding:10px}
+[hidden]{display:none!important}
+footer{color:var(--mut);font-size:12px;text-align:center;margin:28px 0}footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <button id="back" hidden aria-label="পেছনে">←</button>
+  <h1 id="title">কুরআন শরীফ</h1>
+  <button id="minus" aria-label="লেখা ছোট করুন">অ−</button>
+  <button id="plus" aria-label="লেখা বড় করুন">অ+</button>
+</header>
+<main id="main" aria-live="polite"></main>
+<div id="bar" hidden>
+  <button id="prev" aria-label="আগের আয়াত">⏮</button>
+  <button id="toggle" aria-label="চালু বা বন্ধ">⏸</button>
+  <button id="next" aria-label="পরের আয়াত">⏭</button>
+  <span id="now" class="small"></span>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
